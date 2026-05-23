@@ -1,0 +1,187 @@
+.landing-page-container,
+.landing-page-container button,
+.landing-page-container input,
+.landing-page-container textarea,
+.landing-page-container select {
+    font-family: var(--font-classic);
+}
+
+.landing-page-main,
+.landing-page-container main {
+    padding-top: 72px;
+}
+
+.landing-page-main {
+    --page-scroll: 0px;
+    --page-progress: 0;
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
+}
+
+.landing-page-main > section:not(.hero) {
+    min-height: calc(100svh - var(--header-height));
+    display: flex;
+    align-items: center;
+}
+
+.landing-page-main > section:not(.hero) > * {
+    width: 100%;
+}
+
+.landing-page-main > section.publishing-experience,
+.landing-page-main > section.indexing-partners-section,
+.landing-page-main > section.indexing-logo-gallery-section,
+.landing-page-main > section.cta-section {
+    min-height: auto;
+    align-items: stretch;
+}
+
+.page-parallax {
+    position: absolute;
+    inset-inline: auto;
+    border-radius: 999px;
+    filter: blur(10px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page-parallax-top {
+    top: 8rem;
+    left: -8rem;
+    width: 24rem;
+    height: 24rem;
+    background: radial-gradient(circle, rgba(0, 197, 204, 0.16), transparent 68%);
+    transform: translate3d(0, calc(var(--page-progress) * 140px), 0);
+}
+
+.page-parallax-mid {
+    top: 34%;
+    right: -6rem;
+    width: 22rem;
+    height: 22rem;
+    background: radial-gradient(circle, rgba(255, 172, 0, 0.18), transparent 70%);
+    transform: translate3d(0, calc(var(--page-progress) * -170px), 0);
+}
+
+.page-parallax-bottom {
+    bottom: 8rem;
+    left: 14%;
+    width: 18rem;
+    height: 18rem;
+    background: radial-gradient(circle, rgba(0, 65, 124, 0.12), transparent 72%);
+    transform: translate3d(0, calc(var(--page-progress) * 110px), 0);
+}
+
+.landing-page-main.reveal-ready [data-reveal] {
+    --reveal-distance: 48px;
+    --reveal-delay: 0ms;
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance), 0) scale(0.985);
+    transition:
+        opacity 0.8s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay);
+    will-change: opacity, transform;
+}
+
+.landing-page-main.reveal-ready [data-reveal='left'] {
+    transform: translate3d(calc(var(--reveal-distance) * -1), 0, 0) scale(0.985);
+}
+
+.landing-page-main.reveal-ready [data-reveal='right'] {
+    transform: translate3d(var(--reveal-distance), 0, 0) scale(0.985);
+}
+
+.landing-page-main.reveal-ready [data-reveal='zoom'] {
+    transform: translate3d(0, 28px, 0) scale(0.94);
+}
+
+.landing-page-main.reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.landing-page-main.reveal-ready [data-reveal-delay='1'] {
+    --reveal-delay: 90ms;
+}
+
+.landing-page-main.reveal-ready [data-reveal-delay='2'] {
+    --reveal-delay: 180ms;
+}
+
+.landing-page-main.reveal-ready [data-reveal-delay='3'] {
+    --reveal-delay: 270ms;
+}
+
+.landing-page-container p,
+.landing-page-container a,
+.landing-page-container span,
+.landing-page-container li,
+.landing-page-container label,
+.landing-page-container button {
+    letter-spacing: 0.01em;
+}
+
+.landing-page-container h1,
+.landing-page-container h2,
+.landing-page-container h3,
+.landing-page-container h4 {
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
+
+.landing-page-container p,
+.landing-page-container a,
+.landing-page-container span,
+.landing-page-container li,
+.landing-page-container label,
+.landing-page-container button {
+    font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-parallax {
+        transform: none !important;
+    }
+
+    .landing-page-main.reveal-ready [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .landing-page-main > section:not(.hero) {
+        min-height: auto;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .landing-page-main > section:not(.hero) {
+        padding: 1rem 0.5rem;
+    }
+    .landing-page-main {
+        padding-top: 60px;
+    }
+
+    .page-parallax-top {
+        left: -10rem;
+        width: 18rem;
+        height: 18rem;
+    }
+
+    .page-parallax-mid {
+        right: -8rem;
+        width: 16rem;
+        height: 16rem;
+    }
+
+    .page-parallax-bottom {
+        left: 4%;
+        width: 14rem;
+        height: 14rem;
+    }
+}

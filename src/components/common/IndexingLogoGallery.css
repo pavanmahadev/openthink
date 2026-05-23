@@ -1,0 +1,162 @@
+.indexing-logo-gallery-section {
+    min-height: auto !important;
+    width: 100%;
+    padding: 0 0 clamp(0.35rem, 1vw, 0.8rem);
+    overflow: hidden;
+}
+
+.indexing-logo-gallery-shell {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: clamp(1.8rem, 3vw, 2.4rem) 0 clamp(0.1rem, 0.4vw, 0.25rem);
+    overflow: hidden;
+}
+
+.indexing-logo-gallery-shell::before {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: min(28vw, 380px);
+    height: min(14vw, 180px);
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    background:
+        radial-gradient(circle, rgba(18, 76, 135, 0.1) 0%, rgba(18, 76, 135, 0.04) 42%, rgba(18, 76, 135, 0) 74%);
+    filter: blur(8px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.indexing-logo-gallery-track {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 1.8vw, 1.4rem);
+    width: max-content;
+    /* animation: indexingLogoMarquee 34s linear infinite; */
+    will-change: transform;
+}
+
+.indexing-logo-gallery-card {
+    --focus: 0;
+    --direction: 1;
+    flex: 0 0 clamp(150px, 12vw, 196px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(98px, 9vw, 126px);
+    padding: clamp(0.9rem, 1.4vw, 1.1rem);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(18, 76, 135, 0.14);
+    box-shadow:
+        0 14px 30px rgba(12, 47, 92, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    /* opacity: calc(0.48 + var(--focus) * 0.62); */
+    /* filter:
+        saturate(calc(0.92 + var(--focus) * 0.2))
+        blur(calc((1 - var(--focus)) * 0.8px)); */
+    /* transform:
+        perspective(1200px)
+        rotateY(calc(var(--direction) * (1 - var(--focus)) * -16deg))
+        rotateX(calc(var(--focus) * -6deg))
+        translateY(calc(var(--focus) * -10px))
+        scale(calc(0.9 + var(--focus) * 0.34)); */
+    transition:
+        transform 160ms linear,
+        opacity 160ms linear,
+        filter 160ms linear,
+        box-shadow 160ms linear,
+        border-color 160ms linear;
+    /* box-shadow:
+        0 calc(14px + var(--focus) * 18px) calc(30px + var(--focus) * 28px) rgba(12, 47, 92, calc(0.05 + var(--focus) * 0.12)),
+        inset 0 1px 0 rgba(255, 255, 255, calc(0.88 + var(--focus) * 0.1)); */
+    /* border-color: rgba(18, 76, 135, calc(0.14 + var(--focus) * 0.16)); */
+    opacity: 1;
+    filter: none;
+    transform: none;
+}
+
+.indexing-logo-gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* transform: scale(calc(0.94 + var(--focus) * 0.12)); */
+    transform: none;
+    transition: transform 160ms linear;
+}
+
+.indexing-logo-gallery-card.light,
+.indexing-logo-gallery-card.cool,
+.indexing-logo-gallery-card.warm {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(248, 251, 255, 0.92));
+}
+
+.indexing-logo-gallery-card.light {
+    border-color: rgba(194, 146, 26, 0.28);
+}
+
+.indexing-logo-gallery-card.cool {
+    border-color: rgba(40, 111, 176, 0.28);
+}
+
+.indexing-logo-gallery-card.warm {
+    border-color: rgba(201, 104, 37, 0.28);
+}
+
+.indexing-logo-gallery-shell .indexing-logo-gallery-card:nth-child(3n) {
+    margin-top: 0.2rem;
+}
+
+.indexing-logo-gallery-shell .indexing-logo-gallery-card:nth-child(4n) {
+    margin-top: -0.2rem;
+}
+
+@keyframes indexingLogoMarquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-33.3333%);
+    }
+}
+
+@media (max-width: 768px) {
+    .indexing-logo-gallery-shell {
+        padding: 1.1rem 0 0.2rem;
+    }
+
+    /* .indexing-logo-gallery-track {
+        animation-duration: 28s;
+    } */
+
+    .indexing-logo-gallery-card {
+        flex-basis: 138px;
+        height: 92px;
+        /* transform:
+            perspective(900px)
+            rotateY(calc(var(--direction) * (1 - var(--focus)) * -10deg))
+            rotateX(calc(var(--focus) * -4deg))
+            translateY(calc(var(--focus) * -6px))
+            scale(calc(0.92 + var(--focus) * 0.22)); */
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .indexing-logo-gallery-track {
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .indexing-logo-gallery-card,
+    .indexing-logo-gallery-card img {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+        opacity: 1 !important;
+    }
+}

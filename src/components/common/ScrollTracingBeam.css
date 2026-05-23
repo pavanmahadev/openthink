@@ -1,0 +1,44 @@
+.scroll-tracing-beam {
+  position: fixed;
+  top: calc(var(--header-height) + 0.75rem);
+  left: 0.9rem;
+  width: 36px;
+  height: calc(100svh - var(--header-height) - 1.5rem);
+  pointer-events: none;
+  z-index: 85;
+  opacity: 0.9;
+}
+
+.scroll-tracing-beam-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scroll-tracing-beam-track,
+.scroll-tracing-beam-active {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.scroll-tracing-beam-track {
+  stroke: rgba(0, 65, 124, 0.1);
+}
+
+.scroll-tracing-beam-active {
+  transition: stroke-dasharray 160ms ease-out, stroke-dashoffset 160ms ease-out;
+}
+
+@media (max-width: 900px) {
+  .scroll-tracing-beam {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-tracing-beam-active {
+    transition: none;
+  }
+}

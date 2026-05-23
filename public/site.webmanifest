@@ -1,0 +1,23 @@
+{
+  "name": "ResearchXplore",
+  "short_name": "ResearchXplore",
+  "description": "ResearchXplore by OpenThink helps authors move from manuscript submission to editorial review and publication.",
+  "start_url": "/#/",
+  "display": "standalone",
+  "background_color": "#f7fafc",
+  "theme_color": "#0f2f57",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
